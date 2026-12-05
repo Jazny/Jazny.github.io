@@ -1,0 +1,173 @@
+(() => {
+  const tabs = ["about", "experience", "portfolio", "classic"];
+  const panels = Object.fromEntries(tabs.map(t => [t, document.getElementById("tab-" + t)]));
+  const typed = document.getElementById("typed");
+  const log = document.getElementById("log");
+  const cli = document.getElementById("cli");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = null;
+  let typingTimer = null;
+
+  /* ---------- typing effect for the command line ---------- */
+  function typeCmd(text) {
+    clearInterval(typingTimer);
+    if (reduced) { typed.textContent = text; return; }
+    typed.textContent = "";
+    let i = 0;
+    typingTimer = setInterval(() => {
+      typed.textContent = text.slice(0, ++i);
+      if (i >= text.length) clearInterval(typingTimer);
+    }, 38);
+  }
+
+  /* ---------- tab switching ---------- */
+  function show(tab, { scroll = true } = {}) {
+    if (!panels[tab]) tab = "about";
+    if (tab === current) return;
+    current = tab;
+    tabs.forEach(t => (panels[t].hidden = t !== tab));
+    document.querySelectorAll(".tabs a").forEach(a =>
+      a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    typeCmd(panels[tab].dataset.cmd);
+    if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+    if (scroll) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  }
+
+  document.querySelectorAll("[data-tab]").forEach(a =>
+    a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.tab); }));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  /* ---------- keyboard shortcuts ---------- */
+  document.addEventListener("keydown", e => {
+    if (!lb.hidden) return;
+    const inInput = document.activeElement === cli;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!inInput && /^[1-4]$/.test(e.key)) { show(tabs[+e.key - 1]); return; }
+    if (!inInput && (e.key === "/" || e.key === ":")) { e.preventDefault(); cli.focus(); cli.scrollIntoView({ block: "center" }); }
+  });
+
+  /* ---------- tiny shell ---------- */
+  const history_ = [];
+  let hIdx = 0;
+  const say = (cls, html) => {
+    const p = document.createElement("p");
+    p.className = "line " + cls;
+    p.innerHTML = html;
+    log.appendChild(p);
+  };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const commands = {
+    help: () =>
+      "available commands:\n" +
+      "  whoami       about me\n" +
+      "  experience   relevant experience\n" +
+      "  portfolio    graphic portfolio\n" +
+      "  classic      what this site used to look like\n" +
+      "  skills       jump to skills\n" +
+      "  resume       open the PDF resume\n" +
+      "  github       open github.com/Jazny\n" +
+      "  email        write me an email\n" +
+      "  ls           list sections\n" +
+      "  clear        clear this log\n" +
+      "tip: press 1-4 to switch tabs, / to focus this prompt",
+    whoami: () => { show("about"); return "Sonaz Jazny, Computer Science"; },
+    about: () => commands.whoami(),
+    experience: () => { show("experience"); return "opening experience.log"; },
+    portfolio: () => { show("portfolio"); return "listing ./portfolio"; },
+    classic: () => { show("classic"); return "checking out v1-handwritten"; },
+    skills: () => {
+      show("about", { scroll: false });
+      setTimeout(() => document.getElementById("skills").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }), 50);
+      return "Comradery, Creativity, Team communication, Time management, Autodidacticism";
+    },
+    resume: () => { window.open("resources/sjazny.pdf", "_blank", "noopener"); return "opening sjazny.pdf"; },
+    github: () => { window.open("https://github.com/Jazny", "_blank", "noopener"); return "opening github.com/Jazny"; },
+    email: () => { location.href = "mailto:sjazny@gmail.com"; return "sjazny@gmail.com"; },
+    ls: () => "about/  experience.log  portfolio/  classic/  sjazny.pdf",
+    pwd: () => "/home/sonaz",
+    date: () => new Date().toString(),
+    echo: args => esc(args.join(" ")),
+    sudo: () => "nice try.",
+    exit: () => "there is no escape. try 'classic' instead.",
+    clear: () => { log.innerHTML = ""; return null; },
+  };
+  commands.cd = args => {
+    const target = (args[0] || "").replace(/[./]/g, "").toLowerCase();
+    if (!target || target === "~") return commands.whoami();
+    if (commands[target] && tabs.includes(target === "whoami" ? "about" : target)) return commands[target]();
+    return `cd: no such directory: ${esc(args[0])}`;
+  };
+  commands.cat = args => {
+    const f = (args[0] || "").toLowerCase();
+    if (f.startsWith("experience")) return commands.experience();
+    if (f.startsWith("sjazny")) return commands.resume();
+    return f ? `cat: ${esc(args[0])}: no such file` : "usage: cat &lt;file&gt;";
+  };
+
+  document.getElementById("prompt").addEventListener("submit", e => {
+    e.preventDefault();
+    const raw = cli.value.trim();
+    cli.value = "";
+    if (!raw) return;
+    history_.push(raw); hIdx = history_.length;
+    const [name, ...args] = raw.split(/\s+/);
+    say("in", "~ $ " + esc(raw));
+    const fn = commands[name.toLowerCase()];
+    if (!fn) { say("err", `command not found: <b>${esc(name)}</b>. try 'help'`); }
+    else { const out = fn(args); if (out) say("out", out); }
+    cli.scrollIntoView({ block: "nearest" });
+  });
+
+  cli.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" && hIdx > 0) { cli.value = history_[--hIdx]; e.preventDefault(); }
+    else if (e.key === "ArrowDown") { hIdx = Math.min(history_.length, hIdx + 1); cli.value = history_[hIdx] || ""; e.preventDefault(); }
+    else if (e.key === "Tab") {
+      const v = cli.value.toLowerCase();
+      const hit = v && Object.keys(commands).find(c => c.startsWith(v));
+      if (hit) { cli.value = hit; e.preventDefault(); }
+    }
+    else if (e.key === "Escape") cli.blur();
+  });
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById("lightbox");
+  const lbImg = lb.querySelector("img");
+  const lbCap = lb.querySelector("figcaption");
+  const items = [...document.querySelectorAll("#gallery button")];
+  let idx = 0;
+  let lastFocus = null;
+
+  function openLb(i) {
+    idx = (i + items.length) % items.length;
+    const b = items[idx];
+    const title = b.querySelector("span").textContent;
+    lbImg.src = b.querySelector("img").src; // show thumb instantly
+    const full = new Image();
+    full.onload = () => { if (items[idx] === b) lbImg.src = full.src; };
+    full.src = b.dataset.full;
+    lbImg.alt = title;
+    lbCap.innerHTML = `<b>${esc(title)}</b>  [${idx + 1}/${items.length}]`;
+    if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); }
+  }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ""; lastFocus && lastFocus.focus(); }
+
+  items.forEach((b, i) => b.addEventListener("click", () => openLb(i)));
+  lb.querySelector(".lb-close").addEventListener("click", closeLb);
+  lb.querySelector(".lb-prev").addEventListener("click", () => openLb(idx - 1));
+  lb.querySelector(".lb-next").addEventListener("click", () => openLb(idx + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") openLb(idx - 1);
+    else if (e.key === "ArrowRight") openLb(idx + 1);
+  });
+
+  /* ---------- boot ---------- */
+  show(location.hash.slice(1) || "about", { scroll: false });
+  if (!reduced) {
+    const name = document.querySelector(".glitch");
+    setTimeout(() => { name.classList.add("flick"); setTimeout(() => name.classList.remove("flick"), 500); }, 1400);
+  }
+})();
