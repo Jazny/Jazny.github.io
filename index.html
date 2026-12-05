@@ -1,173 +1,213 @@
 <!DOCTYPE html>
-
-<title>Sonaz Jazny</title>
-
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="css/main.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset = "utf-8">
-    <link rel="stylesheet" href="bootstrap-5.2.2-dist/js/bootstrap.js">
-    <link rel="stylesheet" href="bootstrap-5.2.2-dist/css/bootstrap.css">
-    <script src="https://kit.fontawesome.com/00d3380d95.js" crossorigin="anonymous"></script>
-    <script src="js/mdb.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonaz Jazny</title>
+  <meta name="description" content="Sonaz Jazny, Computer Science. Resume, experience and graphic portfolio.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/terminal.css">
 </head>
-
 <body>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-          <a class="navbar-brand" href="index.html">Resume</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="html/Experience.html">Experience</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="html/GraphicPortfolio.html">Graphic Portfolio</a>
-              </li>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="brand" href="#about" data-tab="about"><span class="user">sonaz</span>@<span class="host">jazny</span>:<span class="path">~</span></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#about" data-tab="about"><span class="key">1</span> about</a>
+      <a href="#experience" data-tab="experience"><span class="key">2</span> experience</a>
+      <a href="#portfolio" data-tab="portfolio"><span class="key">3</span> portfolio</a>
+      <a href="#classic" data-tab="classic"><span class="key">4</span> classic</a>
+    </nav>
+  </header>
+
+  <main id="screen">
+    <div class="cmd" aria-hidden="true"><span class="ps1">~ $</span> <span id="typed"></span><span class="cursor"></span></div>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="tab-about" class="panel" data-cmd="whoami">
+      <div class="hero">
+        <div class="hero-text">
+          <h1 class="glitch" data-text="Sonaz Jazny">Sonaz Jazny</h1>
+          <p class="sub">Computer Science</p>
+          <ul class="contact">
+            <li><span class="label">email</span> <a href="mailto:sjazny@gmail.com">sjazny@gmail.com</a></li>
+            <li><span class="label">git</span> <a href="https://github.com/Jazny" target="_blank" rel="noopener">github.com/Jazny</a></li>
+          </ul>
+        </div>
+        <figure class="avatar"><img src="resources/profile.jpg" alt="Sonaz Jazny" width="230" height="358"></figure>
+      </div>
+
+      <div class="block">
+        <h2># Program</h2>
+        <p class="kv">
+          BS of Computer Science<br>
+          University of Tennessee, Knoxville.<br>
+          August 2020 – May 2024<br>
+          Major GPA: 3.7
+        </p>
+      </div>
+
+      <div class="block">
+        <p class="note">
+          Software Engineer!
+          If you are a recruiter viewing this website, make sure to check out the protfolio section for a fun break :) I display my 100% human-made artistic side!
+          I aspire to approach any opportunity with humility. This attitude has helped me cultivate fundamental skills in algorithms, SAAS development, and AI integration.
+        </p>
+      </div>
+
+      <div class="block">
+        <h2># Mechanisms</h2>
+        <div class="cols">
+          <div>
+            <h3>Languages</h3>
+            <ul class="list">
+              <li>Python, C#, JS.</li>
+              <li>C and C++</li>
+              <li>HTML / CSS</li>
+              <li>GD Script</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul class="list">
+              <li>REST API design, microservices architecture, scalable database design (MongoDB)</li>
+              <li>asynchronous processing, Kubernetes, CI/CD pipelines, Git, Azure Data pipelines, ETL</li>
+              <li>real-time data processing, Kafka, PowerBI, data governance, integration/regression testing</li>
             </ul>
           </div>
         </div>
-    </nav>
-
-    <h1>
-    <div class="container">
-      <div class="row">
-        <div class="col">
-          Sonaz Jazny
-          <h5>Computer Science</h5>
-          <br>
-          <h4>
-            <img src="graphics/email_icon.png"> sjazny@gmail.com
-            <br>
-            <br>
-            <a href="https://github.com/Jazny" target="_blank"><img src="graphics/git_icon.png"></a> github.com/Jazny
-          </h4>
-        </div>
-        <div class="col" style="text-align: end;">
-          <img src="resources/profile.jpg">
-        </div>
       </div>
-    </div>
-    </h1>
 
-    <h2>
-    <div class="container">
-        Program
-        <hr>
-    </div>
-    <h2>
+      <div class="block" id="skills">
+        <h2># Skills</h2>
+        <ul class="list tags">
+          <li>Comradery</li>
+          <li>Creativity</li>
+          <li>Team communication</li>
+          <li>Time management</li>
+          <li>Autodidacticism</li>
+        </ul>
+      </div>
 
-    <h4>
-    <div class="container">
-        BS of Computer Science
-        <br>
-        University of Tennessee, Knoxville.
-        <br>
-        August 2020 – May 2024
-        <br>
-        Major GPA: 3.7
-    </div>
-    </h4>
+      <div class="block">
+        <h2># Languages</h2>
+        <ul class="list plain">
+          <li>English - fluent</li>
+          <li>Kurdish (central dialect) - fluent &amp; native</li>
+          <li>Arabic (formal) - elementary</li>
+        </ul>
+      </div>
 
-    <h4>
-    <div class="container">
-        <br>
-        Software Engineer!
-        If you are a recruiter viewing this website, make sure to check out the protfolio section for a fun break :) I display my 100% human-made artistic side!
-        I aspire to approach any opportunity with humility. This attitude has helped me cultivate fundamental skills in algorithms, SAAS development, and AI integration.
-        <br>
-        <br>
-        <br>
-    </div>
-    </h4>
+      <div class="block downloads">
+        <a class="btn" href="resources/sjazny.pdf" target="_blank" rel="noopener">Downloadable resume (PDF)</a>
+        <a class="btn" href="resources/sjazny.png" target="_blank" rel="noopener">Downloadable resume (PNG)</a>
+      </div>
+    </section>
 
-    <h2>
-    <div class="container">
-        Mechanisms
-    </div>
-    </h2>
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="tab-experience" class="panel" data-cmd="cat experience.log" hidden>
+      <h1>Relevant Experience</h1>
 
-    <h3>
-    <div class="container">
-        <hr>
-        <div class="container">
-            <div class="row">
-              <div class="col">
-                Languages
-                <h4>
-                    • Python, C#, JS.
-                    <br>
-                    • C and C++
-                    <br>
-                    • HTML / CSS
-                    <br>
-                    • GD Script
-                </h4>
-              </div>
-              <div class="col">
-                Tools
-                <h4>
-                    • REST API design, microservices architecture, scalable database design (MongoDB)
-                    • asynchronous processing, Kubernetes, CI/CD pipelines, Git, Azure Data pipelines, ETL
-                    • real-time data processing, Kafka, PowerBI, data governance, integration/regression testing
-                </h4>
-              </div>
-            </div>
-          </div>
-          <br>
-    </div>
-    </h3>
+      <article class="job">
+        <header>
+          <h2>Website Development</h2>
+          <p class="meta"><span class="org">Tennessee Lunabotics</span> <span class="date">August 2021 – present</span></p>
+          <a href="https://tennesseelunabotics.com/" target="_blank" rel="noopener">tennesseelunabotics.com</a>
+        </header>
+        <p>Tennessee Lunabotics is the official UTK club set to compete in NASA's annual robotics mining competition. Being the web design lead gave me learning prospects:</p>
+        <ul class="list">
+          <li>build a website without the use of a static site generator</li>
+          <li>JavaScript Integrations via Bootstrap</li>
+          <li>Work in a team of student developers using Git</li>
+        </ul>
+      </article>
 
-    <h2>
-    <div class="container">
-        Skills
-        <hr>
-        <h4>
-            • Comradery
-            <br>
-            • Creativity
-            <br>
-            • Team communication
-            <br>
-            • Time management
-            <br>
-            • Autodidacticism
-            <br>
-            <br>
-        </h4>
-    </div>
-    </h2>
+      <article class="job">
+        <header>
+          <h2>Y12 Federal Credit Union Intern</h2>
+          <p class="meta"><span class="org">Y12 Federal Credit Union</span> <span class="date">August 2018 - December 2018</span></p>
+        </header>
+        <p>Federal Credit Union consultant</p>
+        <ul class="list">
+          <li>Accounting transactions for up-to $50,000 a day</li>
+          <li>Account generation + new customer experience</li>
+          <li>Financial accounting of daily deposits/ withdrawals</li>
+        </ul>
+      </article>
 
-    <h2>
-    <div class="container">
-        Languages
-        <hr>
-        <h4>
-            English - fluent
-            <br>
-            Kurdish (central dialect) - fluent & native
-            <br>
-            Arabic (formal) - elementary
-            <br>
-        </h4>
-    </div>
-    </h2>
+      <article class="job">
+        <header>
+          <h2>Project Developer</h2>
+          <p class="meta"><span class="org">MeowTillery</span> <span class="date">August 2022 - present</span></p>
+        </header>
+        <p>MeowTillery is a start-up platformer game built with GD Script.
+          Although the launch is not complete yet, the public GitHub with the prototype can be viewed at:
+          <a href="https://github.com/Jazny/MeowTillery" target="_blank" rel="noopener">Jazny/MeowTillery</a></p>
+      </article>
 
-    <h4>
-    <div class="container">
-        <hr>
-        <a class="btn btn-dark" href="resources/sjazny.pdf" target="_blank" role="button">Downloadable resume (PDF)</a>
-        <br>
-        <br>
-        <a class="btn btn-dark" href="resources/sjazny.png" target="_blank" role="button">Downloadable resume (PNG)</a>
-        <br>
-        <br>
-        <br>
-    </div>
-    </h4>
+      <article class="job">
+        <header>
+          <h2>Print &amp; Design Associate</h2>
+          <p class="meta"><span class="org">Office Depot</span> <span class="date">May 2022 - August 2022</span></p>
+        </header>
+        <p>Using an amalgamation of software and basic digital skills to design custom prints and digital orders:</p>
+        <ul class="list">
+          <li>Affinity Design | Affinity Photo | Affinity Publisher</li>
+          <li>USB recovery</li>
+          <li>Scan to file</li>
+          <li>Graphic design</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section id="tab-portfolio" class="panel" data-cmd="ls ./portfolio" hidden>
+      <h1>Graphic Portfolio</h1>
+      <p class="sub">This is primarily for fun</p>
+      <ul class="grid" id="gallery">
+        <li><button data-full="graphics/Illustration271.png"><img src="graphics/thumbs/Illustration271.webp" alt="Solitude" loading="lazy"><span>Solitude</span></button></li>
+        <li><button data-full="graphics/headshot6.png"><img src="graphics/thumbs/headshot6.webp" alt="Headshot" loading="lazy"><span>Headshot</span></button></li>
+        <li><button data-full="graphics/IMG_1071.jfif"><img src="graphics/thumbs/IMG_1071.webp" alt="Hunt" loading="lazy"><span>Hunt</span></button></li>
+        <li><button data-full="graphics/IMG_0825.png"><img src="graphics/thumbs/IMG_0825.webp" alt="Self-portrait" loading="lazy"><span>Self-portrait</span></button></li>
+        <li><button data-full="graphics/IMG_0805.GIF"><img src="graphics/thumbs/IMG_0805.webp" alt="Surveillence Footage" loading="lazy"><span>Surveillence Footage</span></button></li>
+        <li><button data-full="graphics/personality.png"><img src="graphics/thumbs/personality.webp" alt="Personality" loading="lazy"><span>Personality</span></button></li>
+        <li><button data-full="graphics/storyboard_frame.png"><img src="graphics/thumbs/storyboard_frame.webp" alt="Storyboard Frame" loading="lazy"><span>Storyboard Frame</span></button></li>
+        <li><button data-full="graphics/ambience.PNG"><img src="graphics/thumbs/ambience.webp" alt="Ambience" loading="lazy"><span>Ambience</span></button></li>
+        <li><button data-full="graphics/character_no_background.PNG"><img src="graphics/thumbs/character_no_background.webp" alt="Character no Background" loading="lazy"><span>Character no Background</span></button></li>
+        <li><button data-full="graphics/character_with_background.PNG"><img src="graphics/thumbs/character_with_background.webp" alt="Character + Background" loading="lazy"><span>Character + Background</span></button></li>
+      </ul>
+    </section>
+
+    <!-- ============ CLASSIC ============ -->
+    <section id="tab-classic" class="panel" data-cmd="git checkout v1-handwritten" hidden>
+      <h1>What this site used to look like</h1>
+      <p class="story">Once upon a time, we wrote code by hand. And Sophomore-in-college Sonaz decided she would spend 2 days of her winter break learning web dev and hand writing her entire personal website char by char. When I revamped this personal website, I couldn't bring myself to let that nostalgic code go. Click here to see the rudimentary website I was super proud of my sophomore year.</p>
+      <p class="downloads"><a class="btn" href="classic/index.html">Visit the old website</a></p>
+      <div class="window">
+        <div class="window-bar"><span></span><span></span><span></span><em>classic/index.html</em></div>
+        <iframe src="classic/index.html" title="The original hand-written resume site" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- ============ PROMPT ============ -->
+    <div id="log" aria-live="polite"></div>
+    <form id="prompt" autocomplete="off">
+      <label for="cli" class="ps1">~ $</label>
+      <input id="cli" type="text" spellcheck="false" autocapitalize="off" placeholder="type 'help' and press enter">
+    </form>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">[esc]</button>
+    <button class="lb-prev" aria-label="Previous">&lt;</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" aria-label="Next">&gt;</button>
+  </div>
+
+  <script src="assets/terminal.js"></script>
 </body>
-
 </html>
