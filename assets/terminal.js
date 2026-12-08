@@ -1,5 +1,5 @@
 (() => {
-  const tabs = ["about", "experience", "story", "portfolio", "classic"];
+  const tabs = ["about", "experience", "boring", "portfolio", "classic"];
   const panels = Object.fromEntries(tabs.map(t => [t, document.getElementById("tab-" + t)]));
   const typed = document.getElementById("typed");
   const log = document.getElementById("log");
@@ -31,13 +31,21 @@
       a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     typeCmd(panels[tab].dataset.cmd);
     if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
-    if (tab === "story") setTimeout(initMap, 0);
+    if (tab === "about") setTimeout(initMap, 0);
     if (scroll) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   }
 
+  // sections that live inside a tab (old #story links land here too)
+  const anchors = { story: "about", project: "about", skills: "boring" };
+  function jump(id) {
+    show(anchors[id] || "about", { scroll: false });
+    setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }), 60);
+  }
+  const route = h => (anchors[h] ? jump(h) : show(h));
+
   document.querySelectorAll("[data-tab]").forEach(a =>
     a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.tab); }));
-  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  window.addEventListener("hashchange", () => route(location.hash.slice(1)));
 
   /* ---------- my story: map ---------- */
   let map = null;
@@ -57,7 +65,7 @@
     }).addTo(map);
     pin(QIL, "QILYASAN");
     pin(BOS, "BOSTON", true);
-    const route = L.polyline([QIL, BOS], { color: "#ececec", weight: 2, dashArray: "6 8", opacity: 0 }).addTo(map);
+    const line = L.polyline([QIL, BOS], { color: "#ececec", weight: 2, dashArray: "6 8", opacity: 0 }).addTo(map);
     const views = {
       qilyasan: () => map.flyTo(QIL, 13, { animate: !reduced }),
       slemani: () => map.flyTo(SLE, 11, { animate: !reduced }),
@@ -67,7 +75,7 @@
     const btns = [...document.querySelectorAll(".brut-btns button")];
     btns.forEach(b => b.addEventListener("click", () => {
       btns.forEach(x => x.setAttribute("aria-pressed", x === b));
-      route.setStyle({ opacity: b.dataset.view === "journey" ? 0.9 : 0 });
+      line.setStyle({ opacity: b.dataset.view === "journey" ? 0.9 : 0 });
       views[b.dataset.view]();
     }));
     const state = document.getElementById("map-state");
@@ -95,11 +103,11 @@
   };
   // every block a visitor might be looking for
   const units = [
-    ...document.querySelectorAll("#tab-about .hero, #tab-about .block, #tab-experience .job, #tab-story .block, #tab-story .brut, #gallery li, #tab-classic")
+    ...document.querySelectorAll("#tab-about .hero, #project, .story-text, #tab-about .brut, #tab-boring .block, #tab-experience .job, #gallery li, #tab-classic")
   ].map(el => ({
     el,
     tab: tabOf(el),
-    label: el.matches("#tab-about .hero") ? "Contact" : el.matches(".brut") ? "Map of Qilyasan" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
+    label: el.matches("#tab-about .hero") ? "Contact" : el.matches("#project") ? "Current project: Ficsation" : el.matches(".brut") ? "Map of Qilyasan" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
     body: el.textContent.replace(/\s+/g, " ").trim(),
     get text() { return (el.dataset.keywords || "") + " " + this.body; },
   }));
@@ -233,7 +241,9 @@
   const commands = {
     help: () =>
       "available commands:\n" +
-      "  whoami       about me\n" +
+      "  whoami       home\n" +
+      "  project      what I'm building now\n" +
+      "  boring       resume: summary, education, skills\n" +
       "  experience   work experience\n" +
       "  story        where I come from\n" +
       "  portfolio    graphic portfolio\n" +
@@ -247,22 +257,23 @@
       "  ls           list sections\n" +
       "  clear        clear this log\n" +
       "tip: press 1-5 to switch tabs, / to search the site, : to focus this prompt",
+    project: () => { jump("project"); return "Ficsation, in development"; },
+    boring: () => { show("boring"); return "cat resume.txt (you asked for it)"; },
     whoami: () => { show("about"); return "Sonaz Jazny, AI Enablement Engineer @ Klaviyo, Boston MA"; },
     about: () => commands.whoami(),
     experience: () => { show("experience"); return "opening experience.log"; },
-    story: () => { show("story"); return "reading my_story.md"; },
+    story: () => { jump("story"); return "reading my_story.md"; },
     portfolio: () => { show("portfolio"); return "listing ./portfolio"; },
     classic: () => { show("classic"); return "checking out v1-handwritten"; },
     skills: () => {
-      show("about", { scroll: false });
-      setTimeout(() => document.getElementById("skills").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }), 50);
+      jump("skills");
       return "MCP servers, LLM agents, Python, TypeScript, C#, ASP.NET, Angular, Kubernetes, Azure, Kafka";
     },
     resume: () => { window.open("resources/sjazny.pdf", "_blank", "noopener"); return "opening sjazny.pdf"; },
     github: () => { window.open("https://github.com/Jazny", "_blank", "noopener"); return "opening github.com/Jazny"; },
     linkedin: () => { window.open("https://www.linkedin.com/in/sonaz-jazny", "_blank", "noopener"); return "opening linkedin.com/in/sonaz-jazny"; },
     email: () => { location.href = "mailto:sjazny@gmail.com"; return "sjazny@gmail.com"; },
-    ls: () => "about/  experience.log  my_story.md  portfolio/  classic/  sjazny.pdf",
+    ls: () => "home/  experience.log  boring/  portfolio/  classic/  sjazny.pdf",
     pwd: () => "/home/sonaz",
     date: () => new Date().toString(),
     echo: args => esc(args.join(" ")),
@@ -282,6 +293,7 @@
   commands.cd = args => {
     const target = (args[0] || "").replace(/[./]/g, "").toLowerCase();
     if (!target || target === "~") return commands.whoami();
+    if (target === "home") return commands.whoami();
     if (commands[target] && tabs.includes(target === "whoami" ? "about" : target)) return commands[target]();
     return `cd: no such directory: ${esc(args[0])}`;
   };
@@ -380,7 +392,7 @@
   }
 
   /* ---------- boot ---------- */
-  show(location.hash.slice(1) || "about", { scroll: false });
+  route(location.hash.slice(1) || "about");
   if (!reduced) {
     const name = document.querySelector(".glitch");
     setTimeout(() => { name.classList.add("flick"); setTimeout(() => name.classList.remove("flick"), 500); }, 1400);
