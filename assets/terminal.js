@@ -61,17 +61,18 @@
     help: () =>
       "available commands:\n" +
       "  whoami       about me\n" +
-      "  experience   relevant experience\n" +
+      "  experience   work experience\n" +
       "  portfolio    graphic portfolio\n" +
       "  classic      what this site used to look like\n" +
       "  skills       jump to skills\n" +
       "  resume       open the PDF resume\n" +
       "  github       open github.com/Jazny\n" +
       "  email        write me an email\n" +
+      "  linkedin     open linkedin.com/in/sonaz-jazny\n" +
       "  ls           list sections\n" +
       "  clear        clear this log\n" +
       "tip: press 1-4 to switch tabs, / to focus this prompt",
-    whoami: () => { show("about"); return "Sonaz Jazny, Computer Science"; },
+    whoami: () => { show("about"); return "Sonaz Jazny, AI Enablement Engineer @ Klaviyo, Boston MA"; },
     about: () => commands.whoami(),
     experience: () => { show("experience"); return "opening experience.log"; },
     portfolio: () => { show("portfolio"); return "listing ./portfolio"; },
@@ -79,10 +80,11 @@
     skills: () => {
       show("about", { scroll: false });
       setTimeout(() => document.getElementById("skills").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }), 50);
-      return "Comradery, Creativity, Team communication, Time management, Autodidacticism";
+      return "MCP servers, LLM agents, Python, TypeScript, C#, ASP.NET, Angular, Kubernetes, Azure, Kafka";
     },
     resume: () => { window.open("resources/sjazny.pdf", "_blank", "noopener"); return "opening sjazny.pdf"; },
     github: () => { window.open("https://github.com/Jazny", "_blank", "noopener"); return "opening github.com/Jazny"; },
+    linkedin: () => { window.open("https://www.linkedin.com/in/sonaz-jazny", "_blank", "noopener"); return "opening linkedin.com/in/sonaz-jazny"; },
     email: () => { location.href = "mailto:sjazny@gmail.com"; return "sjazny@gmail.com"; },
     ls: () => "about/  experience.log  portfolio/  classic/  sjazny.pdf",
     pwd: () => "/home/sonaz",
