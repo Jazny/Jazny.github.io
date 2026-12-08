@@ -21,8 +21,9 @@
   }
 
   /* ---------- tab switching ---------- */
-  function show(tab, { scroll = true } = {}) {
+  function show(tab, { scroll = true, keepQuery = false } = {}) {
     if (!panels[tab]) tab = "about";
+    if (!keepQuery && q) { q.value = ""; clearMarks(); qWrap.classList.remove("active"); }
     if (tab === current) return;
     current = tab;
     tabs.forEach(t => (panels[t].hidden = t !== tab));
@@ -37,13 +38,141 @@
     a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.tab); }));
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 
+  /* ---------- search (top prompt) ---------- */
+  const q = document.getElementById("q");
+  const qWrap = q.parentElement;
+  const results = document.getElementById("results");
+  const tabOf = el => el.closest(".panel").id.replace("tab-", "");
+  const labelOf = el => {
+    const h = el.querySelector("h1, h2, h3, span");
+    const org = el.querySelector(".org");
+    let t = (h ? h.textContent : "").replace(/^#\s*/, "").trim();
+    if (org) t += " @ " + org.textContent.trim();
+    return t;
+  };
+  // every block a visitor might be looking for
+  const units = [
+    ...document.querySelectorAll("#tab-about .hero, #tab-about .block, #tab-experience .job, #gallery li, #tab-classic")
+  ].map(el => ({
+    el,
+    tab: tabOf(el),
+    label: el.matches("#tab-about .hero") ? "Contact" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
+    text: (el.dataset.keywords || "") + " " + el.textContent.replace(/\s+/g, " ").trim(),
+  }));
+  let hits = [];
+  let sel = 0;
+
+  function search(term) {
+    const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return units
+      .map(u => {
+        const hay = u.text.toLowerCase(), lab = u.label.toLowerCase();
+        if (!words.every(w => hay.includes(w) || u.tab.includes(w))) return null;
+        let score = 0;
+        words.forEach(w => {
+          if (lab.includes(w)) score += 3;
+          if (u.tab.startsWith(w)) score += 2;
+          if (new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(hay)) score += 2;
+          if (hay.includes(w)) score += 1;
+        });
+        return { u, score };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score)
+      .map(r => r.u);
+  }
+
+  function snippet(text, word) {
+    const i = text.toLowerCase().indexOf(word);
+    if (i < 0) return esc(text.slice(0, 80));
+    const start = Math.max(0, i - 30);
+    const s = text.slice(start, i + 60);
+    const re = new RegExp("(" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    return (start ? "…" : "") + esc(s).replace(re, "<mark>$1</mark>");
+  }
+
+  function render() {
+    const term = q.value.trim();
+    qWrap.classList.toggle("active", q.value.length > 0 || document.activeElement === q);
+    if (!term) { results.hidden = true; q.setAttribute("aria-expanded", "false"); return; }
+    hits = search(term).slice(0, 8);
+    sel = 0;
+    const first = term.toLowerCase().split(/\s+/)[0];
+    results.innerHTML = hits.length
+      ? hits.map((h, i) =>
+          `<li role="option" id="r${i}" data-i="${i}"${i === sel ? ' class="on" aria-selected="true"' : ""}>` +
+          `<span class="sec">${h.tab}/</span><b>${esc(h.label)}</b><span class="snip">${snippet(h.text, first)}</span></li>`).join("")
+      : `<li class="none">no matches for "${esc(term)}". try: klaviyo, mcp, python, education, art</li>`;
+    results.hidden = false;
+    q.setAttribute("aria-expanded", "true");
+    q.setAttribute("aria-activedescendant", hits.length ? "r0" : "");
+  }
+
+  function move(d) {
+    if (!hits.length) return;
+    sel = (sel + d + hits.length) % hits.length;
+    results.querySelectorAll("li").forEach((li, i) => {
+      li.classList.toggle("on", i === sel);
+      li.setAttribute("aria-selected", i === sel);
+    });
+    q.setAttribute("aria-activedescendant", "r" + sel);
+    results.children[sel].scrollIntoView({ block: "nearest" });
+  }
+
+  function clearMarks() {
+    document.querySelectorAll("main .panel mark").forEach(m => m.replaceWith(m.textContent));
+    document.querySelectorAll("main .panel").forEach(p => p.normalize());
+  }
+  function markIn(el, words) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const re = new RegExp("(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "ig");
+    nodes.forEach(n => {
+      if (!re.test(n.nodeValue) || n.parentElement.closest("script, style, mark")) return;
+      re.lastIndex = 0;
+      const span = document.createElement("span");
+      span.innerHTML = esc(n.nodeValue).replace(re, "<mark>$1</mark>");
+      n.replaceWith(...span.childNodes);
+    });
+  }
+
+  function go(i) {
+    const h = hits[i];
+    if (!h) return;
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    results.hidden = true;
+    q.setAttribute("aria-expanded", "false");
+    clearMarks();
+    show(h.tab, { scroll: false, keepQuery: true });
+    markIn(h.el, words);
+    h.el.classList.remove("found"); void h.el.offsetWidth; h.el.classList.add("found");
+    setTimeout(() => h.el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }), 30);
+  }
+
+  q.addEventListener("input", render);
+  q.addEventListener("focus", render);
+  q.addEventListener("blur", () => setTimeout(() => { results.hidden = true; qWrap.classList.toggle("active", q.value.length > 0); }, 150));
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+    else if (e.key === "Escape") { q.value = ""; clearMarks(); render(); q.blur(); }
+  });
+  document.getElementById("search").addEventListener("submit", e => { e.preventDefault(); go(sel); });
+  results.addEventListener("mousedown", e => {
+    const li = e.target.closest("li[data-i]");
+    if (li) { e.preventDefault(); go(+li.dataset.i); }
+  });
+
   /* ---------- keyboard shortcuts ---------- */
   document.addEventListener("keydown", e => {
     if (!lb.hidden) return;
-    const inInput = document.activeElement === cli;
+    const inInput = document.activeElement === cli || document.activeElement === q;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (!inInput && /^[1-4]$/.test(e.key)) { show(tabs[+e.key - 1]); return; }
-    if (!inInput && (e.key === "/" || e.key === ":")) { e.preventDefault(); cli.focus(); cli.scrollIntoView({ block: "center" }); }
+    if (!inInput && e.key === "/") { e.preventDefault(); window.scrollTo({ top: 0 }); q.focus(); }
+    if (!inInput && e.key === ":") { e.preventDefault(); cli.focus(); cli.scrollIntoView({ block: "center" }); }
   });
 
   /* ---------- tiny shell ---------- */
@@ -65,13 +194,14 @@
       "  portfolio    graphic portfolio\n" +
       "  classic      what this site used to look like\n" +
       "  skills       jump to skills\n" +
+      "  search <kw>  find a keyword anywhere on the site\n" +
       "  resume       open the PDF resume\n" +
       "  github       open github.com/Jazny\n" +
       "  email        write me an email\n" +
       "  linkedin     open linkedin.com/in/sonaz-jazny\n" +
       "  ls           list sections\n" +
       "  clear        clear this log\n" +
-      "tip: press 1-4 to switch tabs, / to focus this prompt",
+      "tip: press 1-4 to switch tabs, / to search the site, : to focus this prompt",
     whoami: () => { show("about"); return "Sonaz Jazny, AI Enablement Engineer @ Klaviyo, Boston MA"; },
     about: () => commands.whoami(),
     experience: () => { show("experience"); return "opening experience.log"; },
@@ -92,6 +222,15 @@
     echo: args => esc(args.join(" ")),
     sudo: () => "nice try.",
     exit: () => "there is no escape. try 'classic' instead.",
+    search: args => {
+      if (!args.length) return "usage: search &lt;keyword&gt;";
+      q.value = args.join(" "); render();
+      const n = hits.length;
+      if (n) go(0);
+      return n ? `${n} match${n > 1 ? "es" : ""}. jumped to the first one` : `no matches for "${esc(args.join(" "))}"`;
+    },
+    find: args => commands.search(args),
+    grep: args => commands.search(args),
     clear: () => { log.innerHTML = ""; return null; },
   };
   commands.cd = args => {
