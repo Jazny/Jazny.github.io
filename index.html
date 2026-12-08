@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/terminal.css">
 </head>
 <body>
@@ -17,8 +18,9 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#about" data-tab="about"><span class="key">1</span> about</a>
       <a href="#experience" data-tab="experience"><span class="key">2</span> experience</a>
-      <a href="#portfolio" data-tab="portfolio"><span class="key">3</span> portfolio</a>
-      <a href="#classic" data-tab="classic"><span class="key">4</span> classic</a>
+      <a href="#story" data-tab="story"><span class="key">3</span> my story</a>
+      <a href="#portfolio" data-tab="portfolio"><span class="key">4</span> portfolio</a>
+      <a href="#classic" data-tab="classic"><span class="key">5</span> classic</a>
     </nav>
   </header>
 
@@ -166,6 +168,41 @@
       </article>
     </section>
 
+    <!-- ============ MY STORY ============ -->
+    <section id="tab-story" class="panel" data-cmd="cat my_story.md" hidden>
+      <h1>My Story</h1>
+      <div class="block story-text" data-keywords="story origin home kurdistan slemani sulaymaniyah qilyasan boston family parents childhood">
+        <p>I was born in 2001 in Slemani, a city in Kurdistan, and grew up in Qilyasan, a small village just outside it. We didn't have many worldly luxuries, but I had two brilliant parents who instilled in me a love of knowledge and a strong work ethic. That is something no material comfort can replace.</p>
+        <p>Today I live in the vibrant heart of downtown Boston, but I never forget where I come from. When I feel lost, I remind myself where I started, and how far I've come.</p>
+      </div>
+
+      <div class="brut" data-keywords="map location geolocation qilyasan slemani sulaymaniyah kurdistan iraq boston coordinates">
+        <div class="brut-head">
+          <span class="brut-tag">GEO/01</span>
+          <span class="brut-title">ORIGIN_POINT :: QILYASAN</span>
+          <span class="brut-live" id="map-state">[ MONO ]</span>
+        </div>
+        <div class="brut-grid">
+          <div><span>LAT</span><b>35.5791° N</b></div>
+          <div><span>LON</span><b>45.3722° E</b></div>
+          <div><span>ELEV</span><b>761 M</b></div>
+          <div><span>→ BOSTON</span><b>9,212 KM</b></div>
+        </div>
+        <div id="map" class="brut-map" tabindex="0" role="application" aria-label="Map showing Qilyasan, near Slemani, Kurdistan Region of Iraq">
+          <noscript>Map needs JavaScript. Qilyasan: 35.5791° N, 45.3722° E.</noscript>
+        </div>
+        <div class="brut-foot">
+          <div class="brut-btns" role="group" aria-label="Map views">
+            <button type="button" data-view="qilyasan" aria-pressed="true">QILYASAN</button>
+            <button type="button" data-view="slemani">SLEMANI</button>
+            <button type="button" data-view="boston">BOSTON</button>
+            <button type="button" data-view="journey">THE JOURNEY</button>
+          </div>
+          <div class="brut-cursor" aria-hidden="true">CURSOR <b id="map-cursor">--.---- , --.----</b></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PORTFOLIO ============ -->
     <section id="tab-portfolio" class="panel" data-cmd="ls ./portfolio" hidden>
       <h1>Graphic Portfolio</h1>
@@ -210,6 +247,7 @@
     <button class="lb-next" aria-label="Next">&gt;</button>
   </div>
 
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/terminal.js"></script>
 </body>
 </html>
