@@ -352,6 +352,33 @@
     else if (e.key === "ArrowRight") openLb(idx + 1);
   });
 
+  /* ---------- photo deck ---------- */
+  const deck = document.getElementById("deck");
+  if (deck) {
+    let cards = [...deck.querySelectorAll("img")];
+    let busy = false, timer = null;
+    const layout = () => cards.forEach((c, i) => c.style.setProperty("--i", i));
+    layout();
+    const next = () => {
+      if (busy) return;
+      const top = cards[0];
+      if (reduced) { cards.push(cards.shift()); layout(); return; }
+      busy = true;
+      top.classList.add("flip");
+      setTimeout(() => { cards.push(cards.shift()); layout(); }, 330);
+      setTimeout(() => { top.classList.remove("flip"); busy = false; }, 720);
+    };
+    const start = () => { if (!timer && !reduced) { next(); timer = setInterval(next, 1700); } };
+    const stop = () => { clearInterval(timer); timer = null; };
+    deck.addEventListener("mouseenter", start);
+    deck.addEventListener("mouseleave", stop);
+    // touch and keyboard: each tap fans the deck and deals the next photo
+    deck.addEventListener("click", () => { deck.classList.add("open"); next(); });
+    deck.addEventListener("blur", () => deck.classList.remove("open"));
+    // warm the lazy images so the first shuffle doesn't flash
+    deck.addEventListener("pointerenter", () => cards.forEach(c => (c.loading = "eager")), { once: true });
+  }
+
   /* ---------- boot ---------- */
   show(location.hash.slice(1) || "about", { scroll: false });
   if (!reduced) {
