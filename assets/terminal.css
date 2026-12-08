@@ -35,7 +35,7 @@ a:hover, a:focus-visible { color: var(--pink); border-color: var(--pink); outlin
 .brand .user { color: var(--fg); }
 .brand .host, .brand .path { color: var(--dim); }
 .tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
-.tabs a { border: 0; color: var(--dim); position: relative; padding: .1rem 0; }
+.tabs a { border: 0; color: var(--dim); position: relative; padding: .1rem 0; white-space: nowrap; }
 .tabs a .key { font-size: .75em; opacity: .55; margin-right: .15rem; }
 .tabs a:hover { color: var(--fg); }
 .tabs a[aria-current="page"] { color: var(--fg); }
@@ -242,3 +242,76 @@ p { margin: 0 0 .8rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- my story ---------- */
+#tab-story h1 { margin-bottom: 1.6rem; }
+.story-text p { max-width: 68ch; font-size: 1.05rem; margin: 0 0 1.1rem; }
+.story-text p:first-child::first-letter { color: var(--pink); }
+
+/* digital brutalism: hard edges, heavy rules, no softness */
+.brut {
+  margin-top: 2.4rem; border: 3px solid var(--fg); background: var(--bg);
+  box-shadow: 10px 10px 0 var(--fg); text-transform: uppercase;
+}
+.brut-head {
+  display: flex; align-items: stretch; border-bottom: 3px solid var(--fg); font-weight: 600; letter-spacing: .04em;
+}
+.brut-head > span { padding: .55rem .9rem; }
+.brut-tag { background: var(--fg); color: var(--bg); }
+.brut-title { flex: 1; }
+.brut-live { border-left: 3px solid var(--fg); color: var(--dim); min-width: 8.5em; text-align: center; }
+.brut-live.on { color: var(--bg); background: var(--pink); }
+.brut-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 3px solid var(--fg); }
+.brut-grid > div { padding: .5rem .9rem; border-right: 3px solid var(--fg); display: flex; flex-direction: column; }
+.brut-grid > div:last-child { border-right: 0; }
+.brut-grid span { font-size: .72rem; color: var(--dim); letter-spacing: .08em; }
+.brut-grid b { font-weight: 600; font-size: 1.05rem; }
+.brut-map { height: min(62vh, 480px); background: #000; outline: none; cursor: crosshair; }
+.brut-map:focus-visible { box-shadow: inset 0 0 0 3px var(--pink); }
+.brut-map .leaflet-tile-pane { filter: grayscale(1) contrast(1.15) brightness(.9); transition: filter .5s; }
+.brut-map:hover .leaflet-tile-pane, .brut-map.live .leaflet-tile-pane { filter: none; }
+.brut-foot { display: flex; flex-wrap: wrap; justify-content: space-between; border-top: 3px solid var(--fg); }
+.brut-btns { display: flex; flex-wrap: wrap; }
+.brut-btns button {
+  all: unset; cursor: pointer; padding: .6rem .9rem; border-right: 3px solid var(--fg);
+  font-weight: 600; letter-spacing: .04em; font-size: .85rem;
+}
+.brut-btns button:hover, .brut-btns button:focus-visible { background: var(--fg); color: var(--bg); }
+.brut-btns button[aria-pressed="true"] { background: var(--pink); color: var(--bg); }
+.brut-cursor { padding: .6rem .9rem; color: var(--dim); font-size: .85rem; }
+.brut-cursor b { color: var(--fg); font-weight: 400; }
+
+/* leaflet chrome, brutalised */
+.brut .leaflet-container { font: inherit; background: #000; }
+.brut .leaflet-bar { border: 3px solid var(--fg); border-radius: 0; box-shadow: none; }
+.brut .leaflet-bar a {
+  border-radius: 0 !important; background: var(--bg); color: var(--fg); border-bottom: 3px solid var(--fg);
+  width: 34px; height: 34px; line-height: 30px; font-family: var(--mono);
+}
+.brut .leaflet-bar a:last-child { border-bottom: 0; }
+.brut .leaflet-bar a:hover { background: var(--fg); color: var(--bg); }
+.brut .leaflet-control-attribution { background: var(--bg); color: var(--dim); font-size: .65rem; text-transform: none; border-top: 2px solid var(--fg); border-left: 2px solid var(--fg); }
+.brut .leaflet-control-attribution a { color: var(--fg); }
+.pin { position: relative; }
+.pin i {
+  position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  background: var(--pink); border: 3px solid #000; outline: 3px solid var(--pink);
+}
+.pin i.ghost { background: transparent; border-color: var(--fg); outline: 0; animation: ping 1.8s steps(6) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+.pin.alt i { background: var(--fg); outline-color: var(--fg); }
+.pin-label {
+  position: absolute; left: 18px; top: -30px; white-space: nowrap; background: #000; color: var(--fg);
+  border: 2px solid var(--fg); padding: 0 .4rem; font: 600 11px/1.6 var(--mono); letter-spacing: .05em;
+}
+
+@media (max-width: 640px) {
+  .brut { box-shadow: 6px 6px 0 var(--fg); }
+  .brut-grid { grid-template-columns: repeat(2, 1fr); }
+  .brut-grid > div:nth-child(2) { border-right: 0; }
+  .brut-grid > div:nth-child(-n+2) { border-bottom: 3px solid var(--fg); }
+  .brut-title { font-size: .8rem; }
+  .brut-live { min-width: 0; }
+  .brut-cursor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pin i.ghost { animation: none; opacity: 0; } }

@@ -1,5 +1,5 @@
 (() => {
-  const tabs = ["about", "experience", "portfolio", "classic"];
+  const tabs = ["about", "experience", "story", "portfolio", "classic"];
   const panels = Object.fromEntries(tabs.map(t => [t, document.getElementById("tab-" + t)]));
   const typed = document.getElementById("typed");
   const log = document.getElementById("log");
@@ -31,12 +31,55 @@
       a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     typeCmd(panels[tab].dataset.cmd);
     if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+    if (tab === "story") setTimeout(initMap, 0);
     if (scroll) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   }
 
   document.querySelectorAll("[data-tab]").forEach(a =>
     a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.tab); }));
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  /* ---------- my story: map ---------- */
+  let map = null;
+  function initMap() {
+    if (map || !window.L) { map && map.invalidateSize(); return; }
+    const el = document.getElementById("map");
+    const QIL = [35.57913, 45.37223], SLE = [35.5613, 45.4373], BOS = [42.3601, -71.0589];
+    map = L.map(el, { center: QIL, zoom: 13, scrollWheelZoom: false, worldCopyJump: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    }).addTo(map);
+    const pin = (ll, label, alt) => L.marker(ll, {
+      icon: L.divIcon({ className: "pin" + (alt ? " alt" : ""), iconSize: [0, 0],
+        html: `${alt ? "" : '<i class="ghost"></i>'}<i></i><span class="pin-label">${label}</span>` }),
+      keyboard: false,
+    }).addTo(map);
+    pin(QIL, "QILYASAN");
+    pin(BOS, "BOSTON", true);
+    const route = L.polyline([QIL, BOS], { color: "#ececec", weight: 2, dashArray: "6 8", opacity: 0 }).addTo(map);
+    const views = {
+      qilyasan: () => map.flyTo(QIL, 13, { animate: !reduced }),
+      slemani: () => map.flyTo(SLE, 11, { animate: !reduced }),
+      boston: () => map.flyTo(BOS, 12, { animate: !reduced }),
+      journey: () => map.flyToBounds(L.latLngBounds([QIL, BOS]).pad(0.15), { animate: !reduced }),
+    };
+    const btns = [...document.querySelectorAll(".brut-btns button")];
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+      route.setStyle({ opacity: b.dataset.view === "journey" ? 0.9 : 0 });
+      views[b.dataset.view]();
+    }));
+    const state = document.getElementById("map-state");
+    const cur = document.getElementById("map-cursor");
+    const live = on => { el.classList.toggle("live", on); state.classList.toggle("on", on); state.textContent = on ? "[ LIVE ]" : "[ MONO ]"; };
+    el.addEventListener("mouseenter", () => live(true));
+    el.addEventListener("mouseleave", () => live(false));
+    el.addEventListener("focus", () => { live(true); map.scrollWheelZoom.enable(); });
+    el.addEventListener("blur", () => { live(false); map.scrollWheelZoom.disable(); });
+    map.on("click", () => map.scrollWheelZoom.enable());
+    map.on("mousemove", e => { cur.textContent = `${e.latlng.lat.toFixed(4)} , ${e.latlng.lng.toFixed(4)}`; });
+  }
 
   /* ---------- search (top prompt) ---------- */
   const q = document.getElementById("q");
@@ -52,12 +95,13 @@
   };
   // every block a visitor might be looking for
   const units = [
-    ...document.querySelectorAll("#tab-about .hero, #tab-about .block, #tab-experience .job, #gallery li, #tab-classic")
+    ...document.querySelectorAll("#tab-about .hero, #tab-about .block, #tab-experience .job, #tab-story .block, #tab-story .brut, #gallery li, #tab-classic")
   ].map(el => ({
     el,
     tab: tabOf(el),
-    label: el.matches("#tab-about .hero") ? "Contact" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
-    text: (el.dataset.keywords || "") + " " + el.textContent.replace(/\s+/g, " ").trim(),
+    label: el.matches("#tab-about .hero") ? "Contact" : el.matches(".brut") ? "Map of Qilyasan" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
+    body: el.textContent.replace(/\s+/g, " ").trim(),
+    get text() { return (el.dataset.keywords || "") + " " + this.body; },
   }));
   let hits = [];
   let sel = 0;
@@ -102,7 +146,7 @@
     results.innerHTML = hits.length
       ? hits.map((h, i) =>
           `<li role="option" id="r${i}" data-i="${i}"${i === sel ? ' class="on" aria-selected="true"' : ""}>` +
-          `<span class="sec">${h.tab}/</span><b>${esc(h.label)}</b><span class="snip">${snippet(h.text, first)}</span></li>`).join("")
+          `<span class="sec">${h.tab}/</span><b>${esc(h.label)}</b><span class="snip">${snippet(h.body, first)}</span></li>`).join("")
       : `<li class="none">no matches for "${esc(term)}". try: klaviyo, mcp, python, education, art</li>`;
     results.hidden = false;
     q.setAttribute("aria-expanded", "true");
@@ -170,7 +214,7 @@
     if (!lb.hidden) return;
     const inInput = document.activeElement === cli || document.activeElement === q;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!inInput && /^[1-4]$/.test(e.key)) { show(tabs[+e.key - 1]); return; }
+    if (!inInput && /^[1-5]$/.test(e.key)) { show(tabs[+e.key - 1]); return; }
     if (!inInput && e.key === "/") { e.preventDefault(); window.scrollTo({ top: 0 }); q.focus(); }
     if (!inInput && e.key === ":") { e.preventDefault(); cli.focus(); cli.scrollIntoView({ block: "center" }); }
   });
@@ -191,6 +235,7 @@
       "available commands:\n" +
       "  whoami       about me\n" +
       "  experience   work experience\n" +
+      "  story        where I come from\n" +
       "  portfolio    graphic portfolio\n" +
       "  classic      what this site used to look like\n" +
       "  skills       jump to skills\n" +
@@ -201,10 +246,11 @@
       "  linkedin     open linkedin.com/in/sonaz-jazny\n" +
       "  ls           list sections\n" +
       "  clear        clear this log\n" +
-      "tip: press 1-4 to switch tabs, / to search the site, : to focus this prompt",
+      "tip: press 1-5 to switch tabs, / to search the site, : to focus this prompt",
     whoami: () => { show("about"); return "Sonaz Jazny, AI Enablement Engineer @ Klaviyo, Boston MA"; },
     about: () => commands.whoami(),
     experience: () => { show("experience"); return "opening experience.log"; },
+    story: () => { show("story"); return "reading my_story.md"; },
     portfolio: () => { show("portfolio"); return "listing ./portfolio"; },
     classic: () => { show("classic"); return "checking out v1-handwritten"; },
     skills: () => {
@@ -216,7 +262,7 @@
     github: () => { window.open("https://github.com/Jazny", "_blank", "noopener"); return "opening github.com/Jazny"; },
     linkedin: () => { window.open("https://www.linkedin.com/in/sonaz-jazny", "_blank", "noopener"); return "opening linkedin.com/in/sonaz-jazny"; },
     email: () => { location.href = "mailto:sjazny@gmail.com"; return "sjazny@gmail.com"; },
-    ls: () => "about/  experience.log  portfolio/  classic/  sjazny.pdf",
+    ls: () => "about/  experience.log  my_story.md  portfolio/  classic/  sjazny.pdf",
     pwd: () => "/home/sonaz",
     date: () => new Date().toString(),
     echo: args => esc(args.join(" ")),
@@ -243,6 +289,7 @@
     const f = (args[0] || "").toLowerCase();
     if (f.startsWith("experience")) return commands.experience();
     if (f.startsWith("sjazny")) return commands.resume();
+    if (f.startsWith("my_story") || f.startsWith("story")) return commands.story();
     return f ? `cat: ${esc(args[0])}: no such file` : "usage: cat &lt;file&gt;";
   };
 
