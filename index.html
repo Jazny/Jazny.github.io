@@ -12,8 +12,6 @@
   <link rel="stylesheet" href="assets/terminal.css">
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-
   <header class="bar">
     <a class="brand" href="#about" data-tab="about"><span class="user">sonaz</span>@<span class="host">jazny</span>:<span class="path">~</span></a>
     <nav class="tabs" aria-label="Sections">
@@ -25,11 +23,19 @@
   </header>
 
   <main id="screen">
-    <div class="cmd" aria-hidden="true"><span class="ps1">~ $</span> <span id="typed"></span><span class="cursor"></span></div>
+    <form class="cmd" id="search" role="search" autocomplete="off">
+      <label for="q" class="ps1">~ $</label>
+      <div class="q-wrap">
+        <input id="q" type="search" spellcheck="false" autocapitalize="off" aria-label="Search this site" aria-autocomplete="list" aria-controls="results" aria-expanded="false">
+        <span class="q-ghost" aria-hidden="true"><span id="typed"></span><span class="cursor"></span></span>
+        <kbd class="q-hint" aria-hidden="true">/ to search</kbd>
+      </div>
+      <ul id="results" class="results" role="listbox" hidden></ul>
+    </form>
 
     <!-- ============ ABOUT ============ -->
     <section id="tab-about" class="panel" data-cmd="whoami">
-      <div class="hero">
+      <div class="hero" data-keywords="contact email github linkedin current role">
         <div class="hero-text">
           <h1 class="glitch" data-text="Sonaz Jazny">Sonaz Jazny</h1>
           <p class="sub">AI Enablement Engineer @ Klaviyo · Boston, MA</p>
@@ -102,11 +108,10 @@
         <ul class="list plain">
           <li>English - fluent</li>
           <li>Kurdish (central dialect) - fluent &amp; native</li>
-          <li>Arabic (formal) - elementary</li>
         </ul>
       </div>
 
-      <div class="block downloads">
+      <div class="block downloads" data-keywords="resume cv pdf png download">
         <a class="btn" href="resources/sjazny.pdf" target="_blank" rel="noopener">Downloadable resume (PDF)</a>
         <a class="btn" href="resources/sjazny.png" target="_blank" rel="noopener">Downloadable resume (PNG)</a>
       </div>
@@ -166,21 +171,21 @@
       <h1>Graphic Portfolio</h1>
       <p class="sub">This is primarily for fun</p>
       <ul class="grid" id="gallery">
-        <li><button data-full="graphics/Illustration271.png"><img src="graphics/thumbs/Illustration271.webp" alt="Solitude" loading="lazy"><span>Solitude</span></button></li>
-        <li><button data-full="graphics/headshot6.png"><img src="graphics/thumbs/headshot6.webp" alt="Headshot" loading="lazy"><span>Headshot</span></button></li>
-        <li><button data-full="graphics/IMG_1071.jfif"><img src="graphics/thumbs/IMG_1071.webp" alt="Hunt" loading="lazy"><span>Hunt</span></button></li>
-        <li><button data-full="graphics/IMG_0825.png"><img src="graphics/thumbs/IMG_0825.webp" alt="Self-portrait" loading="lazy"><span>Self-portrait</span></button></li>
-        <li><button data-full="graphics/IMG_0805.GIF"><img src="graphics/thumbs/IMG_0805.webp" alt="Surveillence Footage" loading="lazy"><span>Surveillence Footage</span></button></li>
-        <li><button data-full="graphics/personality.png"><img src="graphics/thumbs/personality.webp" alt="Personality" loading="lazy"><span>Personality</span></button></li>
-        <li><button data-full="graphics/storyboard_frame.png"><img src="graphics/thumbs/storyboard_frame.webp" alt="Storyboard Frame" loading="lazy"><span>Storyboard Frame</span></button></li>
-        <li><button data-full="graphics/ambience.PNG"><img src="graphics/thumbs/ambience.webp" alt="Ambience" loading="lazy"><span>Ambience</span></button></li>
-        <li><button data-full="graphics/character_no_background.PNG"><img src="graphics/thumbs/character_no_background.webp" alt="Character no Background" loading="lazy"><span>Character no Background</span></button></li>
-        <li><button data-full="graphics/character_with_background.PNG"><img src="graphics/thumbs/character_with_background.webp" alt="Character + Background" loading="lazy"><span>Character + Background</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/Illustration271.png"><img src="graphics/thumbs/Illustration271.webp" alt="Solitude" loading="lazy"><span>Solitude</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/headshot6.png"><img src="graphics/thumbs/headshot6.webp" alt="Headshot" loading="lazy"><span>Headshot</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/IMG_1071.jfif"><img src="graphics/thumbs/IMG_1071.webp" alt="Hunt" loading="lazy"><span>Hunt</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/IMG_0825.png"><img src="graphics/thumbs/IMG_0825.webp" alt="Self-portrait" loading="lazy"><span>Self-portrait</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/IMG_0805.GIF"><img src="graphics/thumbs/IMG_0805.webp" alt="Surveillence Footage" loading="lazy"><span>Surveillence Footage</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/personality.png"><img src="graphics/thumbs/personality.webp" alt="Personality" loading="lazy"><span>Personality</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/storyboard_frame.png"><img src="graphics/thumbs/storyboard_frame.webp" alt="Storyboard Frame" loading="lazy"><span>Storyboard Frame</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/ambience.PNG"><img src="graphics/thumbs/ambience.webp" alt="Ambience" loading="lazy"><span>Ambience</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/character_no_background.PNG"><img src="graphics/thumbs/character_no_background.webp" alt="Character no Background" loading="lazy"><span>Character no Background</span></button></li>
+        <li data-keywords="art drawing illustration graphic portfolio"><button data-full="graphics/character_with_background.PNG"><img src="graphics/thumbs/character_with_background.webp" alt="Character + Background" loading="lazy"><span>Character + Background</span></button></li>
       </ul>
     </section>
 
     <!-- ============ CLASSIC ============ -->
-    <section id="tab-classic" class="panel" data-cmd="git checkout v1-handwritten" hidden>
+    <section id="tab-classic" class="panel" data-keywords="old original website v1 history" data-cmd="git checkout v1-handwritten" hidden>
       <h1>What this site used to look like</h1>
       <p class="story">Once upon a time, we wrote code by hand. And Sophomore-in-college Sonaz decided she would spend 2 days of her winter break learning web dev and hand writing her entire personal website char by char. When I revamped this personal website, I couldn't bring myself to let that nostalgic code go. Click here to see the rudimentary website I was super proud of my sophomore year.</p>
       <p class="downloads"><a class="btn" href="classic/index.html">Visit the old website</a></p>
