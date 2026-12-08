@@ -412,8 +412,4 @@
 
   /* ---------- boot ---------- */
   route(location.hash.slice(1) || "about");
-  if (!reduced) {
-    const name = document.querySelector(".glitch");
-    setTimeout(() => { name.classList.add("flick"); setTimeout(() => name.classList.remove("flick"), 500); }, 1400);
-  }
 })();
