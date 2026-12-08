@@ -494,3 +494,24 @@ main { max-width: 1080px; padding: 4.5rem clamp(1.25rem, 6vw, 4rem) 9rem; }
   .hero { padding-bottom: 3rem; align-items: flex-start; }
   .grid li:nth-child(5n+2) { transform: none; }
 }
+
+/* ---------- job description: preview + print ---------- */
+.job.clip .list li:not(:first-child) { display: none; }
+.job.clip .list li:first-child { opacity: .75; }
+.job.open .list li:first-child { opacity: 1; }
+.job.open .list li:not(:first-child) { display: block; animation: printline .35s steps(3) both; }
+.job.open .list li:nth-child(2) { animation-delay: .08s; }
+.job.open .list li:nth-child(3) { animation-delay: .16s; }
+.job.open .list li:nth-child(4) { animation-delay: .24s; }
+.job.open .list li:nth-child(5) { animation-delay: .32s; }
+@keyframes printline { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.print {
+  all: unset; cursor: pointer; display: inline-block; justify-self: start; margin-top: 1rem; padding: .35rem .8rem;
+  border: 2px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); font: 600 .72rem/1.4 var(--mono); letter-spacing: .1em;
+  transition: transform .1s steps(2), box-shadow .1s steps(2);
+}
+.print::before { content: "▤ "; }
+.print:hover, .print:focus-visible { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--fg); }
+.job.open .print { background: var(--fg); color: var(--bg); }
+.job.open .print::before { content: "× "; }
+@media (prefers-reduced-motion: reduce) { .job.open .list li { animation: none !important; } }

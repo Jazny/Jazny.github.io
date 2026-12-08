@@ -400,6 +400,26 @@
     deck.addEventListener("pointerenter", () => cards.forEach(c => (c.loading = "eager")), { once: true });
   }
 
+  /* ---------- job descriptions: preview, then print ---------- */
+  document.querySelectorAll(".job").forEach((job, n) => {
+    const list = job.querySelector(".list");
+    if (!list || list.children.length < 2) return;
+    list.id = list.id || "desc-" + n;
+    job.classList.add("clip");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "print";
+    btn.setAttribute("aria-controls", list.id);
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "PRINT DESCRIPTION";
+    list.after(btn);
+    btn.addEventListener("click", () => {
+      const open = job.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+      btn.textContent = open ? "CLOSE" : "PRINT DESCRIPTION";
+    });
+  });
+
   /* ---------- spotify crate ---------- */
   const sp = document.getElementById("spotify");
   if (sp) {
