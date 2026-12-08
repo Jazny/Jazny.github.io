@@ -16,9 +16,9 @@
   <header class="bar">
     <a class="brand" href="#about" data-tab="about"><span class="user">sonaz</span>@<span class="host">jazny</span>:<span class="path">~</span></a>
     <nav class="tabs" aria-label="Sections">
-      <a href="#about" data-tab="about"><span class="key">1</span> about</a>
+      <a href="#about" data-tab="about"><span class="key">1</span> home</a>
       <a href="#experience" data-tab="experience"><span class="key">2</span> experience</a>
-      <a href="#story" data-tab="story"><span class="key">3</span> my story</a>
+      <a href="#boring" data-tab="boring"><span class="key">3</span> the boring stuff</a>
       <a href="#portfolio" data-tab="portfolio"><span class="key">4</span> portfolio</a>
       <a href="#classic" data-tab="classic"><span class="key">5</span> classic</a>
     </nav>
@@ -35,7 +35,7 @@
       <ul id="results" class="results" role="listbox" hidden></ul>
     </form>
 
-    <!-- ============ ABOUT ============ -->
+    <!-- ============ HOME ============ -->
     <section id="tab-about" class="panel" data-cmd="whoami">
       <div class="hero" data-keywords="contact email github linkedin current role">
         <div class="hero-text">
@@ -58,6 +58,114 @@
         </figure>
       </div>
 
+      <div class="block project" id="project" data-keywords="current project ficsation ficstation app fan fiction fanfic writing stories fork branch merge request version history git ai claude expo react native supabase">
+        <h2># Current project</h2>
+        <div class="proj">
+          <div class="proj-head">
+            <h3 class="proj-name">Ficsation</h3>
+            <span class="proj-status"><i></i> in development</span>
+          </div>
+          <p class="proj-pitch">Git, but for fan fiction.</p>
+          <p class="note">Ficsation is a mobile and web app for writing and reading fan fiction, built like a version-control system. Writers save versions of each chapter and can bring old ones back. Readers can fork a story and take it somewhere new. Co-writers work on their own branches and open merge requests, and the owner settles conflicts chapter by chapter before merging.</p>
+          <p class="note">AI helps where it saves time: Claude suggests a summary and tags when a story is published, and explains in plain language what a merge request changes. Writers can accept, edit or dismiss every suggestion, and owners can turn AI off per story.</p>
+          <ul class="list tags">
+            <li>Expo / React Native</li>
+            <li>TypeScript</li>
+            <li>Supabase · Postgres RLS</li>
+            <li>Claude API</li>
+            <li>iOS · Android · Web</li>
+          </ul>
+          <p class="downloads"><a class="btn go" href="https://github.com/Jazny/Ficsation" target="_blank" rel="noopener">github.com/Jazny/Ficsation</a></p>
+        </div>
+      </div>
+
+      <div class="block" id="story">
+        <h2># My story</h2>
+        <div class="story-text" data-keywords="story origin home kurdistan slemani sulaymaniyah qilyasan boston family parents childhood">
+          <p>I was born in 2001 in Slemani, a city in Kurdistan, and grew up in Qilyasan, a small village just outside it. We didn't have many worldly luxuries, but I had two brilliant parents who instilled in me a love of knowledge and a strong work ethic. That is something no material comfort can replace.</p>
+          <p>Today I live in the vibrant heart of downtown Boston, but I never forget where I come from. When I feel lost, I remind myself where I started, and how far I've come.</p>
+        </div>
+  
+        <div class="brut" data-keywords="map location geolocation qilyasan slemani sulaymaniyah kurdistan iraq boston coordinates">
+          <div class="brut-head">
+            <span class="brut-tag">GEO/01</span>
+            <span class="brut-title">ORIGIN_POINT :: QILYASAN</span>
+            <span class="brut-live" id="map-state">[ MONO ]</span>
+          </div>
+          <div class="brut-grid">
+            <div><span>LAT</span><b>35.5791° N</b></div>
+            <div><span>LON</span><b>45.3722° E</b></div>
+            <div><span>ELEV</span><b>761 M</b></div>
+            <div><span>→ BOSTON</span><b>9,212 KM</b></div>
+          </div>
+          <div id="map" class="brut-map" tabindex="0" role="application" aria-label="Map showing Qilyasan, near Slemani, Kurdistan Region of Iraq">
+            <noscript>Map needs JavaScript. Qilyasan: 35.5791° N, 45.3722° E.</noscript>
+          </div>
+          <div class="brut-foot">
+            <div class="brut-btns" role="group" aria-label="Map views">
+              <button type="button" data-view="qilyasan" aria-pressed="true">QILYASAN</button>
+              <button type="button" data-view="slemani">SLEMANI</button>
+              <button type="button" data-view="boston">BOSTON</button>
+              <button type="button" data-view="journey">THE JOURNEY</button>
+            </div>
+            <div class="brut-cursor" aria-hidden="true">CURSOR <b id="map-cursor">--.---- , --.----</b></div>
+          </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="tab-experience" class="panel" data-cmd="cat experience.log" hidden>
+      <h1>Experience</h1>
+
+      <article class="job">
+        <header>
+          <h2>AI Enablement Engineer</h2>
+          <p class="meta"><span class="org">Klaviyo</span> <span class="date">Present</span> <span class="loc">Boston, MA</span></p>
+        </header>
+      </article>
+
+      <article class="job">
+        <header>
+          <h2>Software Development Engineer II</h2>
+          <p class="meta"><span class="org">Trimble Inc.</span> <span class="date">May 2024 – Present</span></p>
+        </header>
+        <ul class="list">
+          <li>Built 3 MCP (Model Context Protocol) servers that let LLM agents (Copilot, Gemini, Ollama) audit and validate customer data across 300+ enterprise accounts, replacing manual data checks.</li>
+          <li>Created MARY, an AI data-integration tool for the Contractor Integration Service that automatically scans for data discrepancies and implementation bugs, freeing up to 2,000 developer-hours annually.</li>
+          <li>Delivered the ERP Authentication System end-to-end as the sole engineer (system design, implementation, and testing), enabling secure ERP integrations for enterprise customers.</li>
+          <li>Designed and ran C#/.NET REST API services backed by MongoDB, handling 7M+ calls annually for 300+ enterprise customers at 99.9% uptime.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <header>
+          <h2>Software Development Engineer Intern</h2>
+          <p class="meta"><span class="org">Trimble Inc.</span> <span class="date">May 2023 – May 2024</span></p>
+        </header>
+        <ul class="list">
+          <li>Built ASP.NET services that aggregate and normalize 6 data sources for 200+ contractors and manufacturers; the pipelines now feed ML model training.</li>
+          <li>Shipped API endpoints for contractor data workflows, handling 1M+ requests annually, with error handling, logging, and monitoring.</li>
+          <li>Built an Angular frontend unifying 4 backend services, and ASP.NET APIs feeding PowerBI reports used by 30+ teams.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <header>
+          <h2>Computer Science TA, Systems Programming (COSC 360)</h2>
+          <p class="meta"><span class="org">University of Tennessee, Knoxville</span> <span class="date">January 2023 – May 2023</span></p>
+        </header>
+        <ul class="list">
+          <li>Instructed 200+ students in weekly sessions with live C/C++ demonstrations.</li>
+          <li>Ran office hours 3x per week at 20+ students per session (60+ students helped weekly), covering debugging, problem-solving, and version control.</li>
+          <li>Created 10+ instructional videos and help documentation for course projects, used by 200+ students.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============ THE BORING STUFF ============ -->
+    <section id="tab-boring" class="panel" data-cmd="cat resume.txt" hidden>
+      <h1>The boring stuff</h1>
       <div class="block">
         <h2># Summary</h2>
         <p class="note">
@@ -124,90 +232,6 @@
       <div class="block downloads" data-keywords="resume cv pdf png download">
         <a class="btn" href="resources/sjazny.pdf" target="_blank" rel="noopener">Downloadable resume (PDF)</a>
         <a class="btn" href="resources/sjazny.png" target="_blank" rel="noopener">Downloadable resume (PNG)</a>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section id="tab-experience" class="panel" data-cmd="cat experience.log" hidden>
-      <h1>Experience</h1>
-
-      <article class="job">
-        <header>
-          <h2>AI Enablement Engineer</h2>
-          <p class="meta"><span class="org">Klaviyo</span> <span class="date">Present</span> <span class="loc">Boston, MA</span></p>
-        </header>
-      </article>
-
-      <article class="job">
-        <header>
-          <h2>Software Development Engineer II</h2>
-          <p class="meta"><span class="org">Trimble Inc.</span> <span class="date">May 2024 – Present</span></p>
-        </header>
-        <ul class="list">
-          <li>Built 3 MCP (Model Context Protocol) servers that let LLM agents (Copilot, Gemini, Ollama) audit and validate customer data across 300+ enterprise accounts, replacing manual data checks.</li>
-          <li>Created MARY, an AI data-integration tool for the Contractor Integration Service that automatically scans for data discrepancies and implementation bugs, freeing up to 2,000 developer-hours annually.</li>
-          <li>Delivered the ERP Authentication System end-to-end as the sole engineer (system design, implementation, and testing), enabling secure ERP integrations for enterprise customers.</li>
-          <li>Designed and ran C#/.NET REST API services backed by MongoDB, handling 7M+ calls annually for 300+ enterprise customers at 99.9% uptime.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <header>
-          <h2>Software Development Engineer Intern</h2>
-          <p class="meta"><span class="org">Trimble Inc.</span> <span class="date">May 2023 – May 2024</span></p>
-        </header>
-        <ul class="list">
-          <li>Built ASP.NET services that aggregate and normalize 6 data sources for 200+ contractors and manufacturers; the pipelines now feed ML model training.</li>
-          <li>Shipped API endpoints for contractor data workflows, handling 1M+ requests annually, with error handling, logging, and monitoring.</li>
-          <li>Built an Angular frontend unifying 4 backend services, and ASP.NET APIs feeding PowerBI reports used by 30+ teams.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <header>
-          <h2>Computer Science TA, Systems Programming (COSC 360)</h2>
-          <p class="meta"><span class="org">University of Tennessee, Knoxville</span> <span class="date">January 2023 – May 2023</span></p>
-        </header>
-        <ul class="list">
-          <li>Instructed 200+ students in weekly sessions with live C/C++ demonstrations.</li>
-          <li>Ran office hours 3x per week at 20+ students per session (60+ students helped weekly), covering debugging, problem-solving, and version control.</li>
-          <li>Created 10+ instructional videos and help documentation for course projects, used by 200+ students.</li>
-        </ul>
-      </article>
-    </section>
-
-    <!-- ============ MY STORY ============ -->
-    <section id="tab-story" class="panel" data-cmd="cat my_story.md" hidden>
-      <h1>My Story</h1>
-      <div class="block story-text" data-keywords="story origin home kurdistan slemani sulaymaniyah qilyasan boston family parents childhood">
-        <p>I was born in 2001 in Slemani, a city in Kurdistan, and grew up in Qilyasan, a small village just outside it. We didn't have many worldly luxuries, but I had two brilliant parents who instilled in me a love of knowledge and a strong work ethic. That is something no material comfort can replace.</p>
-        <p>Today I live in the vibrant heart of downtown Boston, but I never forget where I come from. When I feel lost, I remind myself where I started, and how far I've come.</p>
-      </div>
-
-      <div class="brut" data-keywords="map location geolocation qilyasan slemani sulaymaniyah kurdistan iraq boston coordinates">
-        <div class="brut-head">
-          <span class="brut-tag">GEO/01</span>
-          <span class="brut-title">ORIGIN_POINT :: QILYASAN</span>
-          <span class="brut-live" id="map-state">[ MONO ]</span>
-        </div>
-        <div class="brut-grid">
-          <div><span>LAT</span><b>35.5791° N</b></div>
-          <div><span>LON</span><b>45.3722° E</b></div>
-          <div><span>ELEV</span><b>761 M</b></div>
-          <div><span>→ BOSTON</span><b>9,212 KM</b></div>
-        </div>
-        <div id="map" class="brut-map" tabindex="0" role="application" aria-label="Map showing Qilyasan, near Slemani, Kurdistan Region of Iraq">
-          <noscript>Map needs JavaScript. Qilyasan: 35.5791° N, 45.3722° E.</noscript>
-        </div>
-        <div class="brut-foot">
-          <div class="brut-btns" role="group" aria-label="Map views">
-            <button type="button" data-view="qilyasan" aria-pressed="true">QILYASAN</button>
-            <button type="button" data-view="slemani">SLEMANI</button>
-            <button type="button" data-view="boston">BOSTON</button>
-            <button type="button" data-view="journey">THE JOURNEY</button>
-          </div>
-          <div class="brut-cursor" aria-hidden="true">CURSOR <b id="map-cursor">--.---- , --.----</b></div>
-        </div>
       </div>
     </section>
 
