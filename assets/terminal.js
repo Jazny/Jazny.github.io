@@ -103,11 +103,11 @@
   };
   // every block a visitor might be looking for
   const units = [
-    ...document.querySelectorAll("#tab-about .hero, #project, .story-text, #tab-about .brut, #tab-boring .block, #tab-experience .job, #gallery li, #tab-classic")
+    ...document.querySelectorAll("#tab-about .hero, #project, .story-text, #tab-about .brut, #music, #tab-boring .block, #tab-experience .job, #gallery li, #tab-classic")
   ].map(el => ({
     el,
     tab: tabOf(el),
-    label: el.matches("#tab-about .hero") ? "Contact" : el.matches("#project") ? "Current project: Ficsation" : el.matches(".brut") ? "Map of Qilyasan" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
+    label: el.matches("#tab-about .hero") ? "Contact" : el.matches("#music") ? "Spotify" : el.matches("#project") ? "Current project: Ficsation" : el.matches(".brut") ? "Map of Qilyasan" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
     body: el.textContent.replace(/\s+/g, " ").trim(),
     get text() { return (el.dataset.keywords || "") + " " + this.body; },
   }));
@@ -253,6 +253,7 @@
       "  resume       open the PDF resume\n" +
       "  github       open github.com/Jazny\n" +
       "  email        write me an email\n" +
+      "  spotify      what I'm listening to\n" +
       "  linkedin     open linkedin.com/in/sonaz-jazny\n" +
       "  ls           list sections\n" +
       "  clear        clear this log\n" +
@@ -272,6 +273,7 @@
     resume: () => { window.open("resources/sjazny.pdf", "_blank", "noopener"); return "opening sjazny.pdf"; },
     github: () => { window.open("https://github.com/Jazny", "_blank", "noopener"); return "opening github.com/Jazny"; },
     linkedin: () => { window.open("https://www.linkedin.com/in/sonaz-jazny", "_blank", "noopener"); return "opening linkedin.com/in/sonaz-jazny"; },
+    spotify: () => { window.open("https://open.spotify.com/user/jazzyquinn", "_blank", "noopener"); return "opening spotify: jazzyquinn"; },
     email: () => { location.href = "mailto:sjazny@gmail.com"; return "sjazny@gmail.com"; },
     ls: () => "home/  experience.log  boring/  portfolio/  classic/  sjazny.pdf",
     pwd: () => "/home/sonaz",
