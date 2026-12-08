@@ -31,6 +31,8 @@
       a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     typeCmd(panels[tab].dataset.cmd);
     if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+    const activeTab = document.querySelector('.tabs a[aria-current="page"]');
+    if (activeTab) activeTab.scrollIntoView({ block: "nearest", inline: "center" });
     if (tab === "about") setTimeout(initMap, 0);
     if (scroll) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   }
@@ -53,7 +55,9 @@
     if (map || !window.L) { map && map.invalidateSize(); return; }
     const el = document.getElementById("map");
     const QIL = [35.57913, 45.37223], SLE = [35.5613, 45.4373], BOS = [42.3601, -71.0589];
-    map = L.map(el, { center: QIL, zoom: 13, scrollWheelZoom: false, worldCopyJump: true });
+    const touch = matchMedia("(pointer: coarse)").matches;
+    // on phones, one-finger drags scroll the page until the map is tapped
+    map = L.map(el, { center: QIL, zoom: 13, scrollWheelZoom: false, worldCopyJump: true, dragging: !touch });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
@@ -85,7 +89,7 @@
     el.addEventListener("mouseleave", () => live(false));
     el.addEventListener("focus", () => { live(true); map.scrollWheelZoom.enable(); });
     el.addEventListener("blur", () => { live(false); map.scrollWheelZoom.disable(); });
-    map.on("click", () => map.scrollWheelZoom.enable());
+    map.on("click", () => { map.scrollWheelZoom.enable(); map.dragging.enable(); live(true); });
     map.on("mousemove", e => { cur.textContent = `${e.latlng.lat.toFixed(4)} , ${e.latlng.lng.toFixed(4)}`; });
   }
 
@@ -391,6 +395,19 @@
     deck.addEventListener("blur", () => deck.classList.remove("open"));
     // warm the lazy images so the first shuffle doesn't flash
     deck.addEventListener("pointerenter", () => cards.forEach(c => (c.loading = "eager")), { once: true });
+  }
+
+  /* ---------- spotify crate ---------- */
+  const sp = document.getElementById("spotify");
+  if (sp) {
+    const np = document.getElementById("np");
+    const crate = [...document.querySelectorAll(".deckr-crate button")];
+    crate.forEach(b => b.addEventListener("click", () => {
+      crate.forEach(x => x.setAttribute("aria-selected", x === b));
+      sp.src = `https://open.spotify.com/embed/playlist/${b.dataset.pl}?utm_source=generator&theme=0`;
+      sp.title = "Spotify playlist: " + b.textContent;
+      np.textContent = b.textContent;
+    }));
   }
 
   /* ---------- boot ---------- */
