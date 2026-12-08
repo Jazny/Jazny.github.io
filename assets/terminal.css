@@ -106,16 +106,37 @@ p { margin: 0 0 .8rem; }
 .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; padding-bottom: 1.6rem; }
 .contact { list-style: none; padding: 0; margin: 1.4rem 0 0; }
 .contact .label { display: inline-block; width: 4.5em; color: var(--dim); }
-.avatar { margin: 0; flex: 0 0 auto; position: relative; }
-.avatar img {
-  display: block; width: 150px; height: auto; border: 1px solid var(--faint);
-  filter: grayscale(1) contrast(1.05) brightness(.9); transition: filter .4s;
+.avatar { margin: 0; flex: 0 0 auto; position: relative; padding: 0 1.6rem 0 0; }
+
+/* photo deck: stacked cards that fan out and shuffle on hover / tap */
+.deck {
+  all: unset; display: block; position: relative; cursor: pointer;
+  width: 150px; aspect-ratio: 2 / 3; perspective: 900px;
 }
-.avatar:hover img { filter: none; }
-.avatar::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.25) 0 1px, transparent 1px 3px);
+.deck:focus-visible { outline: 1px solid var(--pink); outline-offset: 6px; }
+.deck img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  border: 1px solid var(--faint); background: var(--bg-2);
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--i, 0) * 7px), calc(var(--i, 0) * -5px)) rotate(calc(var(--i, 0) * 2.5deg));
+  z-index: calc(10 - var(--i, 0));
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), filter .4s, border-color .3s;
+  filter: brightness(calc(1 - var(--i, 0) * .18));
+  backface-visibility: hidden;
 }
+.deck:hover img, .deck.open img {
+  transform: translateX(calc(var(--i, 0) * 16px)) rotate(calc(var(--i, 0) * 7deg)) translateZ(calc(var(--i, 0) * -20px));
+}
+.deck img:first-child { border-color: #555; }
+.deck img.flip { animation: deal .7s cubic-bezier(.5,0,.3,1) both; }
+@keyframes deal {
+  0%   { transform: none; z-index: 20; }
+  45%  { transform: translateX(-75%) rotate(-14deg) rotateY(40deg) scale(.95); z-index: 20; }
+  55%  { z-index: 0; }
+  100% { z-index: 0; }
+}
+.deck-hint { margin-top: .9rem; font-size: .7rem; color: #555; text-align: center; padding-right: 1.6rem; letter-spacing: .05em; }
+.deck-hint::before { content: "[ "; } .deck-hint::after { content: " ]"; }
 
 /* glitch: rare pink flicker on hover */
 .glitch { position: relative; display: inline-block; }
@@ -225,7 +246,9 @@ p { margin: 0 0 .8rem; }
 @media (max-width: 640px) {
   body { font-size: 14px; }
   .hero { gap: 1rem; }
-  .avatar img { width: 84px; }
+  .deck { width: 84px; }
+  .deck:hover img, .deck.open img { transform: translateX(calc(var(--i, 0) * 7px)) rotate(calc(var(--i, 0) * 4deg)); }
+  .avatar { padding-right: .8rem; }
   .bar { flex-wrap: nowrap; gap: 1rem; padding: .7rem 1rem; }
   .brand .host, .brand .path, .brand { font-size: 0; }
   .brand { white-space: nowrap; }
