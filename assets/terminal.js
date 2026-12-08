@@ -84,7 +84,7 @@
     }));
     const state = document.getElementById("map-state");
     const cur = document.getElementById("map-cursor");
-    const live = on => { el.classList.toggle("live", on); state.classList.toggle("on", on); state.textContent = on ? "[ LIVE ]" : "[ MONO ]"; };
+    const live = on => { el.classList.toggle("live", on); state.classList.toggle("on", on); state.textContent = on ? "COLOR" : "B/W"; };
     el.addEventListener("mouseenter", () => live(true));
     el.addEventListener("mouseleave", () => live(false));
     el.addEventListener("focus", () => { live(true); map.scrollWheelZoom.enable(); });
@@ -111,7 +111,7 @@
   ].map(el => ({
     el,
     tab: tabOf(el),
-    label: el.matches("#tab-about .hero") ? "Contact" : el.matches("#music") ? "Spotify" : el.matches("#project") ? "Current project: Ficsation" : el.matches(".brut") ? "Map of Qilyasan" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume downloads" : labelOf(el),
+    label: el.matches("#tab-about .hero") ? "Contact" : el.matches("#music") ? "Spotify" : el.matches("#project") ? "Ficsation" : el.matches(".brut") ? "Map" : el.matches(".story-text") ? "My Story" : el.matches(".downloads") ? "Resume" : labelOf(el),
     body: el.textContent.replace(/\s+/g, " ").trim(),
     get text() { return (el.dataset.keywords || "") + " " + this.body; },
   }));
@@ -248,10 +248,10 @@
       "  whoami       home\n" +
       "  project      what I'm building now\n" +
       "  boring       resume: summary, education, skills\n" +
-      "  experience   work experience\n" +
+      "  work         work history\n" +
       "  story        where I come from\n" +
-      "  portfolio    graphic portfolio\n" +
-      "  classic      what this site used to look like\n" +
+      "  art          art portfolio\n" +
+      "  prev         previous version of this site\n" +
       "  skills       jump to skills\n" +
       "  search <kw>  find a keyword anywhere on the site\n" +
       "  resume       open the PDF resume\n" +
@@ -279,7 +279,7 @@
     linkedin: () => { window.open("https://www.linkedin.com/in/sonaz-jazny", "_blank", "noopener"); return "opening linkedin.com/in/sonaz-jazny"; },
     spotify: () => { window.open("https://open.spotify.com/user/jazzyquinn", "_blank", "noopener"); return "opening spotify: jazzyquinn"; },
     email: () => { location.href = "mailto:sjazny@gmail.com"; return "sjazny@gmail.com"; },
-    ls: () => "home/  experience.log  boring/  portfolio/  classic/  sjazny.pdf",
+    ls: () => "home/  work.log  boring/  art/  prev/  sjazny.pdf",
     pwd: () => "/home/sonaz",
     date: () => new Date().toString(),
     echo: args => esc(args.join(" ")),
@@ -294,6 +294,9 @@
     },
     find: args => commands.search(args),
     grep: args => commands.search(args),
+    work: () => commands.experience(),
+    art: () => commands.portfolio(),
+    prev: () => commands.classic(),
     clear: () => { log.innerHTML = ""; return null; },
   };
   commands.cd = args => {
