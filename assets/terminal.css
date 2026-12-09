@@ -526,3 +526,6 @@ main { max-width: 1080px; padding: 4.5rem clamp(1.25rem, 6vw, 4rem) 9rem; }
   .story-deck { margin-top: 0; }
   .deck.wide { width: min(260px, 75vw); }
 }
+/* story photos have mixed shapes: show each whole, like a print on a dark card */
+.deck.wide { aspect-ratio: 1; width: 230px; }
+.deck.wide img { object-fit: contain; background: #0d0d0d; padding: 6px; }
