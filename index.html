@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/terminal.css?v=14">
+  <link rel="stylesheet" href="assets/terminal.css?v=15">
 </head>
 <body>
   <header class="bar">
@@ -87,9 +87,17 @@
 
       <div class="block" id="story">
         <h2>My story</h2>
-        <div class="story-text" data-keywords="story origin home kurdistan slemani sulaymaniyah qilyasan boston family parents childhood">
-          <p>I was born in 2001 in Slemani, a city in Kurdistan, and grew up in Qilyasan, a small village just outside it. We didn't have many worldly luxuries, but I had two brilliant parents who instilled in me a love of knowledge and a strong work ethic. That is something no material comfort can replace.</p>
-          <p>Today I live in the vibrant heart of downtown Boston, but I never forget where I come from. When I feel lost, I remind myself where I started, and how far I've come.</p>
+        <div class="story-row">
+          <div class="story-text" data-keywords="story origin home kurdistan slemani sulaymaniyah qilyasan boston family parents childhood">
+            <p>I was born in 2001 in Slemani, a city in Kurdistan, and grew up in Qilyasan, a small village just outside it. We didn't have many worldly luxuries, but I had two brilliant parents who instilled in me a love of knowledge and a strong work ethic. That is something no material comfort can replace.</p>
+            <p>Today I live in the vibrant heart of downtown Boston, but I never forget where I come from. When I feel lost, I remind myself where I started, and how far I've come.</p>
+          </div>
+          <figure class="avatar story-deck">
+            <button type="button" class="deck wide" aria-label="Childhood photos. Hover to shuffle, or tap for the next photo.">
+              <img src="resources/me/kid1.webp" alt="Sonaz as a child with her siblings and cousins" width="800" height="600" loading="lazy">
+            </button>
+            <figcaption class="deck-hint" aria-hidden="true"><span class="h-hover">hover</span><span class="h-touch">tap</span></figcaption>
+          </figure>
         </div>
   
         <div class="brut" data-keywords="map location geolocation qilyasan slemani sulaymaniyah kurdistan iraq boston coordinates">
@@ -329,6 +337,6 @@
   </div>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="assets/terminal.js?v=14"></script>
+  <script src="assets/terminal.js?v=15"></script>
 </body>
 </html>
