@@ -432,21 +432,6 @@
     }));
   }
 
-  /* ---------- name: letters stamp in ---------- */
-  const slab = document.querySelector(".slab");
-  if (slab) {
-    const text = slab.textContent;
-    slab.textContent = "";
-    [...text].forEach((ch, i) => {
-      const s = document.createElement("span");
-      s.className = "ch";
-      s.setAttribute("aria-hidden", "true");
-      s.textContent = ch === " " ? "\u00a0" : ch;
-      s.style.setProperty("--d", i * 45 + "ms");
-      slab.appendChild(s);
-    });
-  }
-
   /* ---------- boot ---------- */
   route(location.hash.slice(1) || "about");
 })();
