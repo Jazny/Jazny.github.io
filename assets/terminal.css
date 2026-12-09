@@ -515,3 +515,14 @@ main { max-width: 1080px; padding: 4.5rem clamp(1.25rem, 6vw, 4rem) 9rem; }
 .job.open .print { background: var(--fg); color: var(--bg); }
 .job.open .print::before { content: "× "; }
 @media (prefers-reduced-motion: reduce) { .job.open .list li { animation: none !important; } }
+
+/* ---------- story photos ---------- */
+.story-row { display: flex; align-items: flex-start; gap: clamp(2rem, 5vw, 4rem); }
+.story-row .story-text { flex: 1; min-width: 0; }
+.story-deck { flex: 0 0 auto; margin: 2.2rem 0 0; padding-right: 1.6rem; }
+.deck.wide { width: 240px; aspect-ratio: 4 / 3; }
+@media (max-width: 760px) {
+  .story-row { flex-direction: column; gap: 1.5rem; }
+  .story-deck { margin-top: 0; }
+  .deck.wide { width: min(260px, 75vw); }
+}

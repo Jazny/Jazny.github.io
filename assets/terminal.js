@@ -374,8 +374,7 @@
   });
 
   /* ---------- photo deck ---------- */
-  const deck = document.getElementById("deck");
-  if (deck) {
+  document.querySelectorAll(".deck").forEach(deck => {
     let cards = [...deck.querySelectorAll("img")];
     let busy = false, timer = null;
     const layout = () => cards.forEach((c, i) => c.style.setProperty("--i", i));
@@ -398,7 +397,7 @@
     deck.addEventListener("blur", () => deck.classList.remove("open"));
     // warm the lazy images so the first shuffle doesn't flash
     deck.addEventListener("pointerenter", () => cards.forEach(c => (c.loading = "eager")), { once: true });
-  }
+  });
 
   /* ---------- job descriptions: preview, then print ---------- */
   document.querySelectorAll(".job").forEach((job, n) => {
