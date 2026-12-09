@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/terminal.css?v=16">
+  <link rel="stylesheet" href="assets/terminal.css?v=17">
 </head>
 <body>
   <header class="bar">
@@ -39,8 +39,8 @@
     <section id="tab-about" class="panel" data-cmd="whoami">
       <div class="hero" data-keywords="contact email github linkedin current role">
         <div class="hero-text">
-          <h1 class="glitch" data-text="Sonaz Jazny">Sonaz Jazny</h1>
-          <p class="sub">AI Enablement Engineer @ Klaviyo · Boston, MA</p>
+          <h1 class="slab" data-text="sonaz jazny" aria-label="Sonaz Jazny">Sonaz Jazny</h1>
+          <p class="sub">AI Enablement Engineer @ <a href="https://www.klaviyo.com" target="_blank" rel="noopener">Klaviyo</a> · Boston, MA</p>
           <ul class="contact">
             <li><span class="label">email</span> <a href="mailto:sjazny@gmail.com">sjazny@gmail.com</a></li>
             <li><span class="label">git</span> <a href="https://github.com/Jazny" target="_blank" rel="noopener">github.com/Jazny</a></li>
@@ -63,8 +63,9 @@
       <div class="block project" id="project" data-keywords="current project ficsation ficstation app fiction writing stories fork branch merge request version history git ai claude expo react native supabase">
         <h2>Project</h2>
         <div class="proj">
+          <img class="proj-banner" src="resources/ficsation-banner.webp" alt="Ficsation logo: stories that burn" width="1500" height="500" loading="lazy">
           <div class="proj-head">
-            <h3 class="proj-name">Ficsation</h3>
+            <h3 class="proj-name sr-only">Ficsation</h3>
             <span class="proj-status"><i></i> WIP</span>
           </div>
           <p class="proj-pitch">Git, but for fiction.</p>
@@ -339,6 +340,6 @@
   </div>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
-  <script src="assets/terminal.js?v=16"></script>
+  <script src="assets/terminal.js?v=17"></script>
 </body>
 </html>

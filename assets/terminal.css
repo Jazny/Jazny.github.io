@@ -529,3 +529,29 @@ main { max-width: 1080px; padding: 4.5rem clamp(1.25rem, 6vw, 4rem) 9rem; }
 /* story photos have mixed shapes: show each whole, like a print on a dark card */
 .deck.wide { aspect-ratio: 1; width: 230px; }
 .deck.wide img { object-fit: contain; background: #0d0d0d; padding: 6px; }
+
+/* ---------- name: brutalist slab ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.slab { position: relative; display: inline-block; cursor: default; }
+.slab::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
+  color: transparent; -webkit-text-stroke: 1px var(--fg); white-space: nowrap;
+  transform: translate(.07em, .07em); transition: transform .12s steps(2);
+}
+.slab::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -.12em; height: .09em; background: var(--fg);
+  transform-origin: left; transform: scaleX(0); animation: slabbar .5s steps(6) .55s forwards;
+}
+.slab:hover::after { transform: translate(0, 0); }
+.slab .ch { display: inline-block; animation: stamp .3s steps(2) both; animation-delay: var(--d); }
+.slab:hover .ch:nth-child(odd) { transform: translateY(-.04em); }
+@keyframes stamp { from { opacity: 0; transform: translateY(-.35em); } to { opacity: 1; transform: none; } }
+@keyframes slabbar { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .slab .ch { animation: none; }
+  .slab::before { animation: none; transform: none; }
+}
+
+/* ---------- ficsation banner ---------- */
+.proj-banner { display: block; width: 100%; height: auto; border: 2px solid var(--fg); margin-bottom: 1.6rem; }
+.proj-head { justify-content: flex-end; margin-bottom: -.4rem; }
